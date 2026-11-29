@@ -1,0 +1,39 @@
+name: Deploy stw.torontomu.ca.christopher.indris to chrisindris.github.io/stw
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout stw.torontomu.ca.christopher.indris
+        uses: actions/checkout@v4
+
+      - name: Build site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Checkout chrisindris.github.io and publish to /stw
+        uses: actions/checkout@v4
+        with:
+          repository: chrisindris/chrisindris.github.io
+          token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+          path: target-site
+
+      - name: Sync build output into stw/
+        run: |
+          rm -rf target-site/stw
+          mkdir -p target-site/stw
+          cp -r dist/. target-site/stw/
+
+      - name: Commit and push to chrisindris.github.io
+        working-directory: target-site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stw
+          git diff --staged --quiet || git commit -m "Deploy stw.torontomu.ca.christopher.indris to /stw"
+          git push
