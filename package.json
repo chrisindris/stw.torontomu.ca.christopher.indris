@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "build": "mkdir -p dist/latex.css && cp index.html dist/ && cp node_modules/latex.css/style.min.css dist/latex.css/ && cp -r node_modules/latex.css/fonts dist/latex.css/"
+    "build": "mkdir -p dist/latex.css && cp index.html dossier.css dossier.js dist/ && cp -R media dist/ && cp node_modules/latex.css/style.min.css dist/latex.css/ && cp -r node_modules/latex.css/fonts dist/latex.css/"
   },
   "dependencies": {
     "latex.css": "^1.14.0"
